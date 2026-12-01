@@ -91,6 +91,13 @@ public class RedefinirSenhaService {
 
     // valida o token e troca a senha
     public void validarTokenSalvarSenha(String token,String email, String senha, String confirmaSenha){
+
+        Map hashCodigo = codigosPendentes.get(email);
+        // Verifica se existe um codigo pendente e se ele foi validado.
+        if (hashCodigo == null || !"true".equals(hashCodigo.get("validado"))) {
+            throw new RequisicaoInvalidaException("Token ainda não validado ou expirado");
+        }
+
         // Reaproveita a mesma validacao (codigo correto + nao expirado)
         boolean valido = validarToken(email, token);
         if (!valido) {
